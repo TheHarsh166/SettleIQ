@@ -1,22 +1,52 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI, HTTPException
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from app.db.session import get_db
 
 app = FastAPI(
     title="SettleIQ",
     description="AI-Powered Payment Reconciliation and Investigation Platform",
-    version="1.0.0"
+    version="1.0.0",
 )
 
 
 @app.get("/")
-def root():
+def root() -> dict[str, str]:
     return {
         "message": "Welcome to SettleIQ",
-        "status": "running"
+        "status": "running",
     }
 
 
 @app.get("/health")
-def health():
+def health() -> dict[str, str]:
     return {
-        "status": "healthy"
+        "status": "healthy",
     }
+
+
+@app.get("/health/db")
+def health_db(db: Session = Depends(get_db)) -> dict[str, str]:
+    try:
+        db.execute(text("SELECT 1"))
+        return {"status": "healthy", "database": "connected"}
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="Database connection failed",
+        )
+
+
+
+@app.get("/health/db")
+def health_db(db: Session = Depends(get_db)) -> dict[str, str]:
+    try:
+        db.execute(text("SELECT 1"))
+        return {"status": "healthy", "database": "connected"}
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="Database connection failed",
+        )
