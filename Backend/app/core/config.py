@@ -1,12 +1,19 @@
+from pydantic import AnyHttpUrl
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     DATABASE_URL: str
 
+    PAYU_MERCHANT_KEY: str = ""
+    PAYU_MERCHANT_SALT: str = ""
+    PAYU_CHECKOUT_URL: AnyHttpUrl = "https://test.payu.in/_payment"
+    PAYU_SUCCESS_URL: AnyHttpUrl = "http://localhost:8000/api/v1/payu/success"
+    PAYU_FAILURE_URL: AnyHttpUrl = "http://localhost:8000/api/v1/payu/failure"
+
     model_config = SettingsConfigDict(
         env_file=".env",
-        extra="ignore"
+        extra="ignore",
     )
 
 
