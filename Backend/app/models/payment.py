@@ -51,7 +51,7 @@ class GatewayTransaction(Base):
     __tablename__ = "gateway_transactions"
     __table_args__ = (
         CheckConstraint(
-            "status IN ('PENDING', 'SUCCESS', 'FAILED', 'REFUNDED')",
+            "status IN ('PENDING', 'SUCCESS', 'FAILED')",
             name="ck_gateway_transactions_status",
         ),
     )
@@ -60,17 +60,17 @@ class GatewayTransaction(Base):
     payment_id: Mapped[uuid.UUID | None] = mapped_column(
         Uuid, ForeignKey("payments.id"), nullable=True, index=True
     )
-    gateway_transaction_id: Mapped[str] = mapped_column(
-        String(128), nullable=False, index=True
+    merchant_transaction_id: Mapped[str] = mapped_column(
+        String(128), unique=True, nullable=False, index=True
     )
-    merchant_reference: Mapped[str] = mapped_column(
-        String(128), nullable=False, index=True
+    payu_transaction_id: Mapped[str | None] = mapped_column(
+        String(128), nullable=True, index=True
     )
     amount: Mapped[Decimal] = mapped_column(Numeric(12, 2), nullable=False)
     currency: Mapped[str] = mapped_column(String(3), nullable=False, default="INR")
     status: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
     transaction_time: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), nullable=False
+        DateTime(timezone=True), nullable=False, default=utc_now
     )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=utc_now
