@@ -10,6 +10,7 @@ from app.db.base import Base
 
 if TYPE_CHECKING:
     from app.models.reconciliation import ReconciliationResult
+    from app.models.refund import Refund
 
 
 def utc_now() -> datetime:
@@ -20,7 +21,7 @@ class Payment(Base):
     __tablename__ = "payments"
     __table_args__ = (
         CheckConstraint(
-            "status IN ('PENDING', 'SUCCESS', 'FAILED')",
+            "status IN ('PENDING', 'SUCCESS', 'FAILED', 'PARTIALLY_REFUNDED', 'REFUNDED')",
             name="ck_payments_status",
         ),
     )
