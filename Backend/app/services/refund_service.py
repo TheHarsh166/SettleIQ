@@ -201,6 +201,7 @@ def check_refund_status(
         select(Payment).where(Payment.id == refund.payment_id).with_for_update()
     ).scalar_one_or_none()
     if payment is not None:
+        db.flush()
         _recalculate_payment_status(db, payment)
 
     try:
