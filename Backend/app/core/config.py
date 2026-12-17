@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     PAYU_MERCHANT_KEY: str = ""
     PAYU_MERCHANT_SALT: str = ""
     PAYU_CHECKOUT_URL: AnyHttpUrl = "https://test.payu.in/_payment"
+    PAYU_INFO_URL: AnyHttpUrl = "https://test.payu.in/merchant/postservice.php?form=2"
     PAYU_SUCCESS_URL: AnyHttpUrl = "http://localhost:8000/api/v1/payments/payu/success"
     PAYU_FAILURE_URL: AnyHttpUrl = "http://localhost:8000/api/v1/payments/payu/failure"
 
