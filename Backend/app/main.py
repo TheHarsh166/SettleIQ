@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.api.v1.gateway_transactions import router as gateway_transactions_router
 from app.api.v1.payments import router as payments_router
 from app.api.v1.payu import router as payu_router
+from app.api.v1.refunds import router as refunds_router
 from app.db.session import get_db
 
 app = FastAPI(
@@ -17,6 +18,7 @@ app = FastAPI(
 app.include_router(payments_router, prefix="/api/v1")
 app.include_router(gateway_transactions_router, prefix="/api/v1")
 app.include_router(payu_router, prefix="/api/v1")
+app.include_router(refunds_router, prefix="/api/v1")
 
 
 @app.get("/")
