@@ -12,10 +12,13 @@ class Settings(BaseSettings):
     PAYU_SUCCESS_URL: AnyHttpUrl = "http://localhost:8000/api/v1/payments/payu/success"
     PAYU_FAILURE_URL: AnyHttpUrl = "http://localhost:8000/api/v1/payments/payu/failure"
 
-    # Gemini / Embeddings
+    # Gemini / Embeddings & LLM
     GEMINI_API_KEY: str = ""
     EMBEDDING_MODEL: str = "text-embedding-004"
     EMBEDDING_DIMENSION: int = 768
+    GEMINI_LLM_MODEL: str = "gemini-2.5-flash"
+    GEMINI_TIMEOUT_SECONDS: int = 30
+    GEMINI_MAX_OUTPUT_TOKENS: int = 512
 
     # Policy ingestion & chunking
     MAX_POLICY_FILE_SIZE_MB: int = 10

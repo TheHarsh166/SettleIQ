@@ -63,3 +63,25 @@ class PolicySearchResponse(BaseModel):
     question: str
     total_results: int
     results: list[PolicySearchResultItem]
+
+
+class PolicyAskRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=2000)
+    top_k: int | None = Field(default=None, ge=1, le=20)
+
+
+class PolicySourceCitation(BaseModel):
+    document_id: uuid.UUID
+    document_name: str
+    document_type: str
+    page_number: int
+    chunk_index: int
+    similarity_score: float
+
+
+class PolicyAskResponse(BaseModel):
+    question: str
+    answer: str
+    sources: list[PolicySourceCitation]
+    grounded: bool
+    chunks_retrieved: int

@@ -7,17 +7,24 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.models.policy import PaymentPolicy
 from app.schemas.policy import (
+    PolicyAskRequest,
+    PolicyAskResponse,
     PolicyDeleteResponse,
     PolicyListResponse,
     PolicySearchRequest,
     PolicySearchResponse,
     PolicySearchResultItem,
+    PolicySourceCitation,
     PolicySummaryResponse,
     PolicyUploadResponse,
 )
 from app.services.policy_ingestion_service import (
     PolicyIngestionError,
     ingest_policy_pdf,
+)
+from app.services.policy_qa_service import (
+    PolicyQAError,
+    answer_policy_question,
 )
 from app.services.policy_retrieval_service import (
     PolicyRetrievalError,
@@ -147,4 +154,38 @@ def search_policies(
             )
             for c in chunks
         ],
+    )
+
+
+@router.post("/ask", response_model=PolicyAskResponse)
+def ask_policy_question(
+    payload: PolicyAskRequest,
+    db: Session = Depends(get_db),
+) -> PolicyAskResponse:
+    """Answer a payment policy question using retrieved chunks and Gemini."""
+    try:
+        result = answer_policy_question(
+            db,
+            question=payload.question,
+            top_k=payload.top_k,
+        )
+    except PolicyQAError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.message) from exc
+
+    return PolicyAskResponse(
+        question=result.question,
+        answer=result.answer,
+        sources=[
+            PolicySourceCitation(
+                document_id=s.document_id,
+                document_name=s.document_name,
+                document_type=s.document_type,
+                page_number=s.page_number,
+                chunk_index=s.chunk_index,
+                similarity_score=s.similarity_score,
+            )
+            for s in result.sources
+        ],
+        grounded=result.grounded,
+        chunks_retrieved=result.chunks_retrieved,
     )
