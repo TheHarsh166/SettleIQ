@@ -8,6 +8,7 @@ from app.api.v1.exceptions import router as exceptions_router
 from app.api.v1.gateway_transactions import router as gateway_transactions_router
 from app.api.v1.payments import router as payments_router
 from app.api.v1.payu import router as payu_router
+from app.api.v1.policies import router as policies_router
 from app.api.v1.reconciliation import router as reconciliation_router
 from app.api.v1.refunds import router as refunds_router
 from app.api.v1.settlements import router as settlements_router
@@ -22,6 +23,7 @@ app = FastAPI(
 app.include_router(payments_router, prefix="/api/v1")
 app.include_router(gateway_transactions_router, prefix="/api/v1")
 app.include_router(payu_router, prefix="/api/v1")
+app.include_router(policies_router, prefix="/api/v1")
 app.include_router(refunds_router, prefix="/api/v1")
 app.include_router(settlements_router, prefix="/api/v1")
 app.include_router(reconciliation_router, prefix="/api/v1")
