@@ -3,6 +3,8 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.api.v1.analytics import router as analytics_router
+from app.api.v1.exceptions import router as exceptions_router
 from app.api.v1.gateway_transactions import router as gateway_transactions_router
 from app.api.v1.payments import router as payments_router
 from app.api.v1.payu import router as payu_router
@@ -23,6 +25,8 @@ app.include_router(payu_router, prefix="/api/v1")
 app.include_router(refunds_router, prefix="/api/v1")
 app.include_router(settlements_router, prefix="/api/v1")
 app.include_router(reconciliation_router, prefix="/api/v1")
+app.include_router(exceptions_router, prefix="/api/v1")
+app.include_router(analytics_router, prefix="/api/v1")
 
 
 @app.get("/")
