@@ -3,7 +3,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 ReconciliationStatus = Literal[
     "MATCHED",
@@ -62,3 +62,30 @@ class ReconciliationOutcome(BaseModel):
     expected_amount: Decimal | None = None
     actual_amount: Decimal | None = None
     evidence: dict[str, Any] = Field(default_factory=dict)
+
+
+class ReconciliationRunResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    status: str
+    started_at: datetime
+    completed_at: datetime | None
+    total_results: int
+    matched_count: int
+    exception_count: int
+
+
+class ReconciliationResultResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    run_id: uuid.UUID
+    payment_id: uuid.UUID | None
+    gateway_transaction_id: uuid.UUID | None
+    settlement_record_id: uuid.UUID | None
+    result_status: str
+    expected_amount: Decimal | None
+    actual_amount: Decimal | None
+    evidence: dict[str, Any]
+    created_at: datetime
