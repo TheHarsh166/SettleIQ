@@ -14,6 +14,7 @@ from app.schemas.reconciliation import (
     RefundInput,
     SettlementRecordInput,
 )
+from app.services.exception_service import process_reconciliation_exceptions
 from app.services.reconciliation_engine import reconcile_records
 
 
@@ -97,6 +98,9 @@ def trigger_reconciliation_run(db: Session) -> ReconciliationRun:
         ]
         if result_rows:
             db.add_all(result_rows)
+            db.flush()
+
+        process_reconciliation_exceptions(db, run.id)
 
         matched_count = sum(1 for o in outcomes if o.result_status == "MATCHED")
         total_results = len(outcomes)
