@@ -105,6 +105,8 @@ class ExceptionHistory(Base):
     )
     old_status: Mapped[str | None] = mapped_column(String(20), nullable=True)
     new_status: Mapped[str] = mapped_column(String(20), nullable=False)
+    old_severity: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    new_severity: Mapped[str | None] = mapped_column(String(20), nullable=True)
     changed_by: Mapped[str] = mapped_column(String(20), nullable=False)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
