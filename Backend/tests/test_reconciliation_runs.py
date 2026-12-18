@@ -12,6 +12,8 @@ from sqlalchemy.pool import StaticPool
 
 from app.db.session import get_db
 from app.main import app
+from app.models.exception import Exception as ReconException
+from app.models.exception import ExceptionHistory, ExceptionOccurrence
 from app.models.payment import GatewayTransaction, Payment
 from app.models.reconciliation import ReconciliationResult, ReconciliationRun
 from app.models.refund import Refund
@@ -50,6 +52,9 @@ class TestReconciliationRunsAPI(unittest.TestCase):
             SettlementRecord,
             ReconciliationRun,
             ReconciliationResult,
+            ReconException,
+            ExceptionOccurrence,
+            ExceptionHistory,
         ):
             model.__table__.create(bind=test_engine)
         app.dependency_overrides[get_db] = override_get_db
@@ -59,6 +64,9 @@ class TestReconciliationRunsAPI(unittest.TestCase):
     def tearDownClass(cls) -> None:
         app.dependency_overrides.clear()
         for model in (
+            ExceptionHistory,
+            ExceptionOccurrence,
+            ReconException,
             ReconciliationResult,
             ReconciliationRun,
             SettlementRecord,
