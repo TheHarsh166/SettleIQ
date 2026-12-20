@@ -2,6 +2,7 @@ import { useState } from "react";
 import ExceptionsPage from "./pages/ExceptionsPage.jsx";
 import OverviewPage from "./pages/OverviewPage.jsx";
 import PaymentsPage from "./pages/PaymentsPage.jsx";
+import PolicyAssistantPage from "./pages/PolicyAssistantPage.jsx";
 import ReconciliationPage from "./pages/ReconciliationPage.jsx";
 
 export default function App() {
@@ -181,15 +182,25 @@ export default function App() {
                 3
               </span>
             </a>
-            <a
-              href="#policy-assistant"
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sidebar-text hover:text-white hover:bg-sidebar-hover text-[13px] transition-colors"
+            <button
+              type="button"
+              onClick={() => navigateTo("policy-assistant")}
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
+                activePage === "policy-assistant"
+                  ? "bg-sidebar-active text-white font-medium"
+                  : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
+              }`}
             >
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              <span
+                className={`material-symbols-outlined text-[18px] ${
+                  activePage === "policy-assistant" ? "text-mint" : ""
+                }`}
+                aria-hidden="true"
+              >
                 menu_book
               </span>
               <span>Policy Assistant</span>
-            </a>
+            </button>
             <a
               href="#analytics"
               className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sidebar-text hover:text-white hover:bg-sidebar-hover text-[13px] transition-colors"
@@ -224,6 +235,8 @@ export default function App() {
           <ReconciliationPage onOpenMenu={() => setSidebarOpen(true)} />
         ) : activePage === "exceptions" ? (
           <ExceptionsPage onOpenMenu={() => setSidebarOpen(true)} />
+        ) : activePage === "policy-assistant" ? (
+          <PolicyAssistantPage onOpenMenu={() => setSidebarOpen(true)} />
         ) : (
           <OverviewPage
             onOpenMenu={() => setSidebarOpen(true)}
