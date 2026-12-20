@@ -194,3 +194,48 @@ export async function askPolicyQuestion(question, topK = 5) {
     body: JSON.stringify({ question, top_k: topK }),
   });
 }
+
+export async function fetchInvestigationsPageData() {
+  const [invRes, excRes] = await Promise.allSettled([
+    requestJson("/investigations?limit=100"),
+    requestJson("/exceptions?limit=100"),
+  ]);
+
+  return {
+    connected: invRes.status === "fulfilled",
+    investigations: invRes.status === "fulfilled" ? invRes.value?.items || [] : [],
+    total: invRes.status === "fulfilled" ? invRes.value?.total || 0 : 0,
+    exceptions:
+      excRes.status === "fulfilled" && Array.isArray(excRes.value) ? excRes.value : [],
+  };
+}
+
+export async function triggerInvestigation(exceptionId, investigationQuestion = "") {
+  const body = { exception_id: exceptionId };
+  if (investigationQuestion && investigationQuestion.trim()) {
+    body.investigation_question = investigationQuestion.trim();
+  }
+  return requestJson("/investigations", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export async function submitInvestigationReview(
+  investigationId,
+  reviewStatus,
+  reviewerId,
+  reviewNotes
+) {
+  return requestJson(`/investigations/${investigationId}/review`, {
+    method: "PATCH",
+    headers: {
+      "X-Operator-Id": reviewerId || "ops-reviewer",
+    },
+    body: JSON.stringify({
+      review_status: reviewStatus,
+      reviewer_id: reviewerId || "ops-reviewer",
+      review_notes: reviewNotes,
+    }),
+  });
+}
