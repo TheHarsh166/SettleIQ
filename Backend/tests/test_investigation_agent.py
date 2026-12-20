@@ -213,7 +213,7 @@ def test_gemini_api_failure_handled_safely() -> None:
     result = graph.invoke(_initial_state(str(exc_id)))
 
     assert result["status"] == "FAILED"
-    assert "LLM provider error" in (result["error"] or "")
+    assert "429" in (result["error"] or "")
 
 
 def test_max_execution_limits_enforced() -> None:
