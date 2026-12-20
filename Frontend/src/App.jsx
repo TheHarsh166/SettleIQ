@@ -77,9 +77,8 @@ export default function App() {
 
       {/* Fixed 240px Ink Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-[240px] min-h-screen bg-sidebar-bg text-sidebar-text border-r border-sidebar-border flex flex-col justify-between transition-transform duration-150 shrink-0 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed inset-y-0 left-0 z-40 w-[240px] min-h-screen bg-sidebar-bg text-sidebar-text border-r border-sidebar-border flex flex-col justify-between transition-transform duration-150 shrink-0 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
       >
         <div className="overflow-y-auto">
           {/* Clickable Brand Logo */}
@@ -142,9 +141,8 @@ export default function App() {
                 <div className="flex items-center justify-between">
                   <span className="text-sidebar-text">API Status</span>
                   <span
-                    className={`font-mono ${
-                      shellData.connected ? "text-mint" : "text-warning"
-                    }`}
+                    className={`font-mono ${shellData.connected ? "text-mint" : "text-warning"
+                      }`}
                   >
                     {shellData.connected ? "Connected" : "Offline"}
                   </span>
@@ -169,16 +167,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo("overview")}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                activePage === "overview"
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "overview"
                   ? "bg-sidebar-active text-white font-medium"
                   : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
-              }`}
+                }`}
             >
               <span
-                className={`material-symbols-outlined text-[18px] ${
-                  activePage === "overview" ? "text-mint" : ""
-                }`}
+                className={`material-symbols-outlined text-[18px] ${activePage === "overview" ? "text-mint" : ""
+                  }`}
                 aria-hidden="true"
               >
                 grid_view
@@ -194,16 +190,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo("payments")}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                activePage === "payments"
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "payments"
                   ? "bg-sidebar-active text-white font-medium"
                   : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
-              }`}
+                }`}
             >
               <span
-                className={`material-symbols-outlined text-[18px] ${
-                  activePage === "payments" ? "text-mint" : ""
-                }`}
+                className={`material-symbols-outlined text-[18px] ${activePage === "payments" ? "text-mint" : ""
+                  }`}
                 aria-hidden="true"
               >
                 payments
@@ -213,16 +207,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo("reconciliation")}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                activePage === "reconciliation"
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "reconciliation"
                   ? "bg-sidebar-active text-white font-medium"
                   : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
-              }`}
+                }`}
             >
               <span
-                className={`material-symbols-outlined text-[18px] ${
-                  activePage === "reconciliation" ? "text-mint" : ""
-                }`}
+                className={`material-symbols-outlined text-[18px] ${activePage === "reconciliation" ? "text-mint" : ""
+                  }`}
                 aria-hidden="true"
               >
                 compare_arrows
@@ -232,17 +224,15 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo("exceptions")}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                activePage === "exceptions"
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "exceptions"
                   ? "bg-sidebar-active text-white font-medium"
                   : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
-              }`}
+                }`}
             >
               <span className="flex items-center gap-2.5">
                 <span
-                  className={`material-symbols-outlined text-[18px] ${
-                    activePage === "exceptions" ? "text-mint" : ""
-                  }`}
+                  className={`material-symbols-outlined text-[18px] ${activePage === "exceptions" ? "text-mint" : ""
+                    }`}
                   aria-hidden="true"
                 >
                   error_outline
@@ -262,17 +252,15 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo("investigations")}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                activePage === "investigations"
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "investigations"
                   ? "bg-sidebar-active text-white font-medium"
                   : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
-              }`}
+                }`}
             >
               <span className="flex items-center gap-2.5">
                 <span
-                  className={`material-symbols-outlined text-[18px] ${
-                    activePage === "investigations" ? "text-mint" : ""
-                  }`}
+                  className={`material-symbols-outlined text-[18px] ${activePage === "investigations" ? "text-mint" : ""
+                    }`}
                   aria-hidden="true"
                 >
                   troubleshoot
@@ -286,16 +274,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo("policy-assistant")}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                activePage === "policy-assistant"
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "policy-assistant"
                   ? "bg-sidebar-active text-white font-medium"
                   : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
-              }`}
+                }`}
             >
               <span
-                className={`material-symbols-outlined text-[18px] ${
-                  activePage === "policy-assistant" ? "text-mint" : ""
-                }`}
+                className={`material-symbols-outlined text-[18px] ${activePage === "policy-assistant" ? "text-mint" : ""
+                  }`}
                 aria-hidden="true"
               >
                 menu_book
@@ -305,16 +291,14 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo("analytics")}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                activePage === "analytics"
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "analytics"
                   ? "bg-sidebar-active text-white font-medium"
                   : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
-              }`}
+                }`}
             >
               <span
-                className={`material-symbols-outlined text-[18px] ${
-                  activePage === "analytics" ? "text-mint" : ""
-                }`}
+                className={`material-symbols-outlined text-[18px] ${activePage === "analytics" ? "text-mint" : ""
+                  }`}
                 aria-hidden="true"
               >
                 bar_chart
@@ -329,16 +313,14 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigateTo("settings")}
-            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
-              activePage === "settings"
+            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "settings"
                 ? "bg-sidebar-active text-white font-medium"
                 : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
-            }`}
+              }`}
           >
             <span
-              className={`material-symbols-outlined text-[18px] ${
-                activePage === "settings" ? "text-mint" : ""
-              }`}
+              className={`material-symbols-outlined text-[18px] ${activePage === "settings" ? "text-mint" : ""
+                }`}
               aria-hidden="true"
             >
               settings
