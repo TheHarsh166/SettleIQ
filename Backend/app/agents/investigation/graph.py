@@ -150,9 +150,16 @@ def build_investigation_graph(
             response = llm_with_tools.invoke(state["messages"])
         except Exception as exc:
             logger.warning("Investigation LLM invocation failed: %s", type(exc).__name__)
+            upper = str(exc).upper()
+            if "429" in upper or "RESOURCE_EXHAUSTED" in upper or "QUOTA" in upper:
+                err_detail = "LLM rate limit or quota exceeded (429)."
+            elif "TIMEOUT" in upper or "DEADLINE_EXCEEDED" in upper:
+                err_detail = "LLM request timeout."
+            else:
+                err_detail = f"LLM provider error: {type(exc).__name__}"
             return {
                 "status": "FAILED",
-                "error": f"LLM provider error: {type(exc).__name__}",
+                "error": err_detail,
             }
 
         next_step = step_count + 1
