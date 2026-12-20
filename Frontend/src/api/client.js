@@ -239,3 +239,23 @@ export async function submitInvestigationReview(
     }),
   });
 }
+
+export async function fetchAnalyticsPageData() {
+  const [overviewRes, runsRes, invRes, payRes, txnRes] = await Promise.allSettled([
+    requestJson("/analytics/overview"),
+    requestJson("/reconciliation/runs?limit=20"),
+    requestJson("/investigations?limit=100"),
+    requestJson("/payments?limit=100"),
+    requestJson("/gateway-transactions?limit=100"),
+  ]);
+
+  return {
+    connected: overviewRes.status === "fulfilled" || invRes.status === "fulfilled",
+    overview: overviewRes.status === "fulfilled" ? overviewRes.value : null,
+    runs: runsRes.status === "fulfilled" && Array.isArray(runsRes.value) ? runsRes.value : [],
+    investigations: invRes.status === "fulfilled" ? invRes.value?.items || [] : [],
+    payments: payRes.status === "fulfilled" && Array.isArray(payRes.value) ? payRes.value : [],
+    gatewayTransactions:
+      txnRes.status === "fulfilled" && Array.isArray(txnRes.value) ? txnRes.value : [],
+  };
+}
