@@ -12,7 +12,8 @@ from app.schemas.exception import (
     ExceptionStatus,
     ExceptionUpdate,
 )
-from app.services import exception_service
+from app.schemas.investigation import InvestigationRunResponse
+from app.services import exception_service, investigation_service
 from app.services.exception_service import (
     ExceptionNotFoundError,
     InvalidTransitionError,
@@ -99,3 +100,21 @@ def update_exception(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
     except InvalidTransitionError as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+
+
+@router.get(
+    "/{exception_id}/investigations",
+    response_model=list[InvestigationRunResponse],
+)
+def list_exception_investigations(
+    exception_id: uuid.UUID,
+    db: Session = Depends(get_db),
+) -> list[InvestigationRunResponse]:
+    """List all investigation runs for a specific exception."""
+    runs = investigation_service.list_exception_investigations(db, exception_id)
+    if runs is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Exception not found",
+        )
+    return [InvestigationRunResponse.model_validate(r) for r in runs]
