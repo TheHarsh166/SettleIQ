@@ -25,6 +25,8 @@ class InvestigationState(TypedDict):
     policy_references: Annotated[list[dict[str, Any]], operator.add]
     step_count: int
     tool_call_count: int
+    input_tokens: int
+    output_tokens: int
     status: str
     preliminary_findings: str | None
     error: str | None

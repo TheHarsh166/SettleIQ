@@ -122,6 +122,8 @@ def build_investigation_graph(
             "status": "INVESTIGATING",
             "step_count": 0,
             "tool_call_count": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
             "messages": [
                 SystemMessage(content=INVESTIGATION_SYSTEM_PROMPT),
                 HumanMessage(content=user_msg),
@@ -154,6 +156,9 @@ def build_investigation_graph(
             }
 
         next_step = step_count + 1
+        usage = getattr(response, "usage_metadata", None) or {}
+        in_tok = state.get("input_tokens", 0) + int(usage.get("input_tokens", 0) or 0)
+        out_tok = state.get("output_tokens", 0) + int(usage.get("output_tokens", 0) or 0)
         tool_calls = getattr(response, "tool_calls", None) or []
 
         if tool_calls:
@@ -161,6 +166,8 @@ def build_investigation_graph(
                 return {
                     "messages": [response],
                     "step_count": next_step,
+                    "input_tokens": in_tok,
+                    "output_tokens": out_tok,
                     "status": "STOPPED_LIMIT_REACHED",
                     "error": "Maximum tool call limit reached.",
                 }
@@ -175,6 +182,8 @@ def build_investigation_graph(
                     return {
                         "messages": [response],
                         "step_count": next_step,
+                        "input_tokens": in_tok,
+                        "output_tokens": out_tok,
                         "status": "STOPPED_LIMIT_REACHED",
                         "error": f"Prevented repeated tool loop on '{tc.get('name')}'.",
                     }
@@ -182,6 +191,8 @@ def build_investigation_graph(
         return {
             "messages": [response],
             "step_count": next_step,
+            "input_tokens": in_tok,
+            "output_tokens": out_tok,
         }
 
     def execute_tools(state: InvestigationState) -> dict[str, Any]:
