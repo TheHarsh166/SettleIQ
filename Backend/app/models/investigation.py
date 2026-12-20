@@ -36,6 +36,14 @@ class InvestigationRun(Base):
             "output_tokens >= 0",
             name="ck_investigation_runs_output_tokens",
         ),
+        CheckConstraint(
+            "duration_ms IS NULL OR duration_ms >= 0",
+            name="ck_investigation_runs_duration_ms",
+        ),
+        CheckConstraint(
+            "review_status IN ('PENDING', 'ACCEPTED', 'REJECTED')",
+            name="ck_investigation_runs_review_status",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
@@ -52,6 +60,19 @@ class InvestigationRun(Base):
     model_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
     input_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     output_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    duration_ms: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    structured_report: Mapped[dict[str, Any] | None] = mapped_column(
+        JSONB, nullable=True
+    )
+    error_message: Mapped[str | None] = mapped_column(Text, nullable=True)
+    review_status: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="PENDING", index=True
+    )
+    reviewed_by: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    review_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    reviewed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     started_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=utc_now
     )
