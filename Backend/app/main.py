@@ -14,6 +14,7 @@ from app.api.v1.policies import router as policies_router
 from app.api.v1.reconciliation import router as reconciliation_router
 from app.api.v1.refunds import router as refunds_router
 from app.api.v1.settlements import router as settlements_router
+from app.core.config import settings
 from app.db.session import get_db
 
 app = FastAPI(
@@ -24,13 +25,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-        "http://localhost:3000",
-    ],
+    allow_origins=[o.strip() for o in settings.CORS_ORIGINS.split(",") if o.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -61,19 +56,6 @@ def health() -> dict[str, str]:
     return {
         "status": "healthy",
     }
-
-
-@app.get("/health/db")
-def health_db(db: Session = Depends(get_db)) -> dict[str, str]:
-    try:
-        db.execute(text("SELECT 1"))
-        return {"status": "healthy", "database": "connected"}
-    except SQLAlchemyError:
-        raise HTTPException(
-            status_code=503,
-            detail="Database connection failed",
-        )
-
 
 
 @app.get("/health/db")

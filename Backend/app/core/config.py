@@ -33,6 +33,12 @@ class Settings(BaseSettings):
     INVESTIGATION_MAX_STEPS: int = 10
     INVESTIGATION_MAX_TOOL_CALLS: int = 8
 
+    # CORS (comma-separated origins for production deployment)
+    CORS_ORIGINS: str = (
+        "http://localhost:5173,http://127.0.0.1:5173,"
+        "http://localhost:5174,http://127.0.0.1:5174,http://localhost:3000"
+    )
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",
