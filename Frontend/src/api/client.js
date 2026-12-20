@@ -1,0 +1,156 @@
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api/v1";
+
+async function requestJson(path, options = {}) {
+  const response = await fetch(`${API_BASE}${path}`, {
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+    },
+    ...options,
+  });
+
+  if (!response.ok) {
+    let detail = `Request failed (${response.status})`;
+    try {
+      const errBody = await response.json();
+      if (errBody?.detail) {
+        detail = typeof errBody.detail === "string" ? errBody.detail : JSON.stringify(errBody.detail);
+      }
+    } catch {
+      // ignore non-JSON error bodies
+    }
+    throw new Error(detail);
+  }
+
+  return response.json();
+}
+
+export async function fetchOverviewDashboardData() {
+  const [overviewRes, paymentsRes, exceptionsRes, investigationsRes, runsRes] =
+    await Promise.allSettled([
+      requestJson("/analytics/overview"),
+      requestJson("/payments?limit=100"),
+      requestJson("/exceptions?limit=6"),
+      requestJson("/investigations?limit=3"),
+      requestJson("/reconciliation/runs?limit=10"),
+    ]);
+
+  const anySucceeded = [
+    overviewRes,
+    paymentsRes,
+    exceptionsRes,
+    investigationsRes,
+    runsRes,
+  ].some((r) => r.status === "fulfilled");
+
+  return {
+    connected: anySucceeded,
+    overview: overviewRes.status === "fulfilled" ? overviewRes.value : null,
+    payments: paymentsRes.status === "fulfilled" ? paymentsRes.value : null,
+    exceptions: exceptionsRes.status === "fulfilled" ? exceptionsRes.value : null,
+    investigations: investigationsRes.status === "fulfilled" ? investigationsRes.value : null,
+    runs: runsRes.status === "fulfilled" ? runsRes.value : null,
+  };
+}
+
+export async function fetchPaymentsPageData() {
+  const [paymentsRes, txnsRes] = await Promise.allSettled([
+    requestJson("/payments?limit=100"),
+    requestJson("/gateway-transactions?limit=100"),
+  ]);
+
+  return {
+    connected: paymentsRes.status === "fulfilled",
+    payments: paymentsRes.status === "fulfilled" ? paymentsRes.value : null,
+    gatewayTransactions: txnsRes.status === "fulfilled" ? txnsRes.value : [],
+  };
+}
+
+export async function createPayment(payload) {
+  return requestJson("/payments", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function triggerReconciliationRun() {
+  return requestJson("/reconciliation/runs", { method: "POST" });
+}
+
+export async function fetchReconciliationPageData(selectedRunId = null) {
+  const [overviewRes, runsRes, paymentsRes, txnsRes] = await Promise.allSettled([
+    requestJson("/analytics/overview"),
+    requestJson("/reconciliation/runs?limit=10"),
+    requestJson("/payments?limit=100"),
+    requestJson("/gateway-transactions?limit=100"),
+  ]);
+
+  const runs = runsRes.status === "fulfilled" && Array.isArray(runsRes.value) ? runsRes.value : [];
+  const targetRunId = selectedRunId || runs[0]?.id || null;
+
+  let results = [];
+  if (targetRunId) {
+    try {
+      results = await requestJson(`/reconciliation/runs/${targetRunId}/results?limit=100`);
+    } catch {
+      results = [];
+    }
+  }
+
+  return {
+    connected: overviewRes.status === "fulfilled" || runsRes.status === "fulfilled",
+    overview: overviewRes.status === "fulfilled" ? overviewRes.value : null,
+    runs,
+    results: Array.isArray(results) ? results : [],
+    payments: paymentsRes.status === "fulfilled" ? paymentsRes.value : [],
+    gatewayTransactions: txnsRes.status === "fulfilled" ? txnsRes.value : [],
+  };
+}
+
+export async function fetchExceptionsPageData() {
+  const [overviewRes, exceptionsRes] = await Promise.allSettled([
+    requestJson("/analytics/overview"),
+    requestJson("/exceptions?limit=100"),
+  ]);
+
+  return {
+    connected: overviewRes.status === "fulfilled" || exceptionsRes.status === "fulfilled",
+    overview: overviewRes.status === "fulfilled" ? overviewRes.value : null,
+    exceptions:
+      exceptionsRes.status === "fulfilled" && Array.isArray(exceptionsRes.value)
+        ? exceptionsRes.value
+        : [],
+  };
+}
+
+export async function fetchExceptionDetails(exceptionId) {
+  const [historyRes, occurrencesRes] = await Promise.allSettled([
+    requestJson(`/exceptions/${exceptionId}/history`),
+    requestJson(`/exceptions/${exceptionId}/occurrences`),
+  ]);
+
+  return {
+    history:
+      historyRes.status === "fulfilled" && Array.isArray(historyRes.value)
+        ? historyRes.value
+        : [],
+    occurrences:
+      occurrencesRes.status === "fulfilled" && Array.isArray(occurrencesRes.value)
+        ? occurrencesRes.value
+        : [],
+  };
+}
+
+export async function updateExceptionStatus(exceptionId, payload) {
+  return requestJson(`/exceptions/${exceptionId}`, {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function startExceptionInvestigation(exceptionId) {
+  return requestJson("/investigations", {
+    method: "POST",
+    body: JSON.stringify({ exception_id: exceptionId }),
+  });
+}

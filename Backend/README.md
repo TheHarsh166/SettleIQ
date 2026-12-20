@@ -1,1 +1,1 @@
-###SettleIQ
+### SettleIQ - AI powered fininacial transactions investiigation platform
