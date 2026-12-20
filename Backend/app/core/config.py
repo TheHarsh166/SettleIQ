@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     POLICY_SEARCH_TOP_K: int = 5
     POLICY_SEARCH_SIMILARITY_THRESHOLD: float = 0.35
 
+    # Investigation Agent safeguards
+    INVESTIGATION_MAX_STEPS: int = 10
+    INVESTIGATION_MAX_TOOL_CALLS: int = 8
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",
