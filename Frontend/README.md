@@ -9,6 +9,7 @@ React + Vite (JavaScript) + Tailwind CSS v4 frontend for **SettleIQ**, integrate
 - **Exceptions** (`src/pages/ExceptionsPage.jsx`): 2×2 KPI cards, exception queue with sorting/filtering, details drawer (sections A–E), lifecycle updates (`PATCH /api/v1/exceptions/{id}`), and AI investigation trigger (`POST /api/v1/investigations`).
 - **AI Investigation** (`src/pages/InvestigationsPage.jsx`): LangGraph read-only investigation queue, 3-tab report/evidence/progress drawer, Start Investigation modal (`POST /api/v1/investigations`), and immutable human review (`PATCH /api/v1/investigations/{id}/review`).
 - **Policy Assistant** (`src/pages/PolicyAssistantPage.jsx`): Grounded RAG Q&A (`POST /api/v1/policies/ask`) with expandable page citations and PDF Policy Documents library (`POST /api/v1/policies/upload`, `DELETE /api/v1/policies/{id}`).
+- **Analytics & Evaluation** (`src/pages/AnalyticsPage.jsx`): Reconciliation performance, exception analytics, AI investigation evaluation (`GET /api/v1/analytics/overview`, `GET /api/v1/investigations`), synthetic evaluation summary, and JSON report export.
 
 ## Running Locally
 ```bash
