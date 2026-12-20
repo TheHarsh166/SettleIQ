@@ -259,3 +259,51 @@ export async function fetchAnalyticsPageData() {
       txnRes.status === "fulfilled" && Array.isArray(txnRes.value) ? txnRes.value : [],
   };
 }
+
+export async function fetchSystemHealth() {
+  const healthBase = API_BASE.replace(/\/api\/v1\/?$/, "");
+  const [appRes, dbRes] = await Promise.allSettled([
+    fetch(`${healthBase}/health`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
+    fetch(`${healthBase}/health/db`).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
+  ]);
+
+  return {
+    apiHealthy: appRes.status === "fulfilled",
+    dbHealthy: dbRes.status === "fulfilled",
+    apiStatus: appRes.status === "fulfilled" ? appRes.value?.status : "unreachable",
+    dbStatus: dbRes.status === "fulfilled" ? dbRes.value?.database : "disconnected",
+  };
+}
+
+export async function fetchGlobalShellData() {
+  const [overviewRes, invRes, excRes] = await Promise.allSettled([
+    requestJson("/analytics/overview"),
+    requestJson("/investigations?limit=5"),
+    requestJson("/exceptions?limit=5"),
+  ]);
+
+  const openExceptions =
+    overviewRes.status === "fulfilled"
+      ? (overviewRes.value?.exceptions?.open_exceptions || 0) +
+        (overviewRes.value?.exceptions?.investigating_exceptions || 0)
+      : null;
+
+  const invItems = invRes.status === "fulfilled" ? invRes.value?.items || [] : [];
+  const activeInvestigations =
+    invRes.status === "fulfilled"
+      ? invItems.filter((i) => i.status === "RUNNING" || i.review_status === "PENDING").length
+      : null;
+
+  const recentExceptions =
+    excRes.status === "fulfilled" && Array.isArray(excRes.value) ? excRes.value : [];
+
+  return {
+    connected: overviewRes.status === "fulfilled" || invRes.status === "fulfilled",
+    openExceptions,
+    activeInvestigations,
+    recentExceptions,
+    pendingReviews: invItems.filter(
+      (i) => i.status === "COMPLETED" && i.review_status === "PENDING"
+    ),
+  };
+}

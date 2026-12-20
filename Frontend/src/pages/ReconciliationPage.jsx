@@ -586,12 +586,12 @@ export default function ReconciliationPage({ onOpenMenu }) {
         </div>
       </header>
 
-      {/* 2. Summary KPI Cards: 2 in a row with rounded corners */}
+      {/* 2. Summary KPI Cards (Unified 4-cell card matching all pages) */}
       <section
         aria-label="Reconciliation summary metrics"
-        className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+        className="bg-surface border border-border rounded-card grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border"
       >
-        <div className="bg-surface border border-border rounded-[14px] p-6 flex flex-col justify-between gap-2">
+        <div className="p-6 flex flex-col justify-between gap-2">
           <span className="text-[12px] font-medium text-ink-muted">Total Records Processed</span>
           <div className="flex items-baseline justify-between gap-2">
             <span className="font-serif text-[38px] leading-none text-ink tabular-nums">
@@ -606,7 +606,7 @@ export default function ReconciliationPage({ onOpenMenu }) {
           </span>
         </div>
 
-        <div className="bg-surface border border-border rounded-[14px] p-6 flex flex-col justify-between gap-2">
+        <div className="p-6 flex flex-col justify-between gap-2">
           <span className="text-[12px] font-medium text-ink-muted">Matched Records</span>
           <div className="flex items-baseline justify-between gap-2">
             <span className="font-serif text-[38px] leading-none text-ink tabular-nums">
@@ -621,7 +621,7 @@ export default function ReconciliationPage({ onOpenMenu }) {
           </span>
         </div>
 
-        <div className="bg-surface border border-border rounded-[14px] p-6 flex flex-col justify-between gap-2">
+        <div className="p-6 flex flex-col justify-between gap-2 sm:border-t xl:border-t-0 border-border">
           <span className="text-[12px] font-medium text-ink-muted">Unmatched Records</span>
           <div className="flex items-baseline justify-between gap-2">
             <span className="font-serif text-[38px] leading-none text-ink tabular-nums">
@@ -636,7 +636,7 @@ export default function ReconciliationPage({ onOpenMenu }) {
           </span>
         </div>
 
-        <div className="bg-surface border border-border rounded-[14px] p-6 flex flex-col justify-between gap-2">
+        <div className="p-6 flex flex-col justify-between gap-2 sm:border-t xl:border-t-0 border-border">
           <span className="text-[12px] font-medium text-ink-muted">Exceptions Detected</span>
           <div className="flex items-baseline justify-between gap-2">
             <span className="font-serif text-[38px] leading-none text-ink tabular-nums">

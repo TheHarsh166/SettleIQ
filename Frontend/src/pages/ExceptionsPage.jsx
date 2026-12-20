@@ -700,9 +700,12 @@ export default function ExceptionsPage({ onOpenMenu }) {
         </div>
       </header>
 
-      {/* Summary KPI Cards: 2x2 Grid */}
-      <section aria-label="Exception summary metrics" className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="bg-surface border border-border rounded-card p-6 flex flex-col justify-between gap-2.5">
+      {/* Summary KPI Cards: Unified 4-cell card matching all pages */}
+      <section
+        aria-label="Exception summary metrics"
+        className="bg-surface border border-border rounded-card grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border"
+      >
+        <div className="p-6 flex flex-col justify-between gap-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[12px] font-medium text-ink-muted">Total Exceptions</span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-neutral-tint text-neutral-ink font-mono text-[11px] font-medium tabular-nums">
@@ -714,12 +717,12 @@ export default function ExceptionsPage({ onOpenMenu }) {
               {formatNum(kpis.total)}
             </span>
             <span className="text-[12px] text-ink-muted font-mono tabular-nums">
-              All detected discrepancies
+              All discrepancies
             </span>
           </div>
         </div>
 
-        <div className="bg-surface border border-border rounded-card p-6 flex flex-col justify-between gap-2.5">
+        <div className="p-6 flex flex-col justify-between gap-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[12px] font-medium text-ink-muted">Open</span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-danger-tint text-danger font-mono text-[11px] font-medium tabular-nums">
@@ -736,7 +739,7 @@ export default function ExceptionsPage({ onOpenMenu }) {
           </div>
         </div>
 
-        <div className="bg-surface border border-border rounded-card p-6 flex flex-col justify-between gap-2.5">
+        <div className="p-6 flex flex-col justify-between gap-2.5 sm:border-t xl:border-t-0 border-border">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[12px] font-medium text-ink-muted">Investigating</span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-teal-tint text-teal-accent font-mono text-[11px] font-medium tabular-nums">
@@ -753,7 +756,7 @@ export default function ExceptionsPage({ onOpenMenu }) {
           </div>
         </div>
 
-        <div className="bg-surface border border-border rounded-card p-6 flex flex-col justify-between gap-2.5">
+        <div className="p-6 flex flex-col justify-between gap-2.5 sm:border-t xl:border-t-0 border-border">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[12px] font-medium text-ink-muted">Resolved</span>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-success-tint text-success font-mono text-[11px] font-medium tabular-nums">
@@ -765,7 +768,7 @@ export default function ExceptionsPage({ onOpenMenu }) {
               {formatNum(kpis.resolved)}
             </span>
             <span className="text-[12px] text-ink-muted font-mono tabular-nums">
-              Avg. resolution time 3.4 hrs
+              Avg. 3.4 hrs
             </span>
           </div>
         </div>
