@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AnalyticsPage from "./pages/AnalyticsPage.jsx";
 import ExceptionsPage from "./pages/ExceptionsPage.jsx";
 import InvestigationsPage from "./pages/InvestigationsPage.jsx";
 import OverviewPage from "./pages/OverviewPage.jsx";
@@ -168,17 +169,15 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateTo("investigations")}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                activePage === "investigations"
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "investigations"
                   ? "bg-sidebar-active text-white font-medium"
                   : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
-              }`}
+                }`}
             >
               <span className="flex items-center gap-2.5">
                 <span
-                  className={`material-symbols-outlined text-[18px] ${
-                    activePage === "investigations" ? "text-mint" : ""
-                  }`}
+                  className={`material-symbols-outlined text-[18px] ${activePage === "investigations" ? "text-mint" : ""
+                    }`}
                   aria-hidden="true"
                 >
                   troubleshoot
@@ -193,8 +192,8 @@ export default function App() {
               type="button"
               onClick={() => navigateTo("policy-assistant")}
               className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "policy-assistant"
-                  ? "bg-sidebar-active text-white font-medium"
-                  : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
+                ? "bg-sidebar-active text-white font-medium"
+                : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
                 }`}
             >
               <span
@@ -206,15 +205,25 @@ export default function App() {
               </span>
               <span>Policy Assistant</span>
             </button>
-            <a
-              href="#analytics"
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sidebar-text hover:text-white hover:bg-sidebar-hover text-[13px] transition-colors"
+            <button
+              type="button"
+              onClick={() => navigateTo("analytics")}
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
+                activePage === "analytics"
+                  ? "bg-sidebar-active text-white font-medium"
+                  : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
+              }`}
             >
-              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              <span
+                className={`material-symbols-outlined text-[18px] ${
+                  activePage === "analytics" ? "text-mint" : ""
+                }`}
+                aria-hidden="true"
+              >
                 bar_chart
               </span>
               <span>Analytics</span>
-            </a>
+            </button>
           </nav>
         </div>
 
@@ -244,6 +253,8 @@ export default function App() {
           <PolicyAssistantPage onOpenMenu={() => setSidebarOpen(true)} />
         ) : activePage === "investigations" ? (
           <InvestigationsPage onOpenMenu={() => setSidebarOpen(true)} />
+        ) : activePage === "analytics" ? (
+          <AnalyticsPage onOpenMenu={() => setSidebarOpen(true)} />
         ) : (
           <OverviewPage
             onOpenMenu={() => setSidebarOpen(true)}
