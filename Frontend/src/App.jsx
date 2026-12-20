@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ExceptionsPage from "./pages/ExceptionsPage.jsx";
+import InvestigationsPage from "./pages/InvestigationsPage.jsx";
 import OverviewPage from "./pages/OverviewPage.jsx";
 import PaymentsPage from "./pages/PaymentsPage.jsx";
 import PolicyAssistantPage from "./pages/PolicyAssistantPage.jsx";
@@ -140,8 +141,8 @@ export default function App() {
               type="button"
               onClick={() => navigateTo("exceptions")}
               className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "exceptions"
-                  ? "bg-sidebar-active text-white font-medium"
-                  : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
+                ? "bg-sidebar-active text-white font-medium"
+                : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
                 }`}
             >
               <span className="flex items-center gap-2.5">
@@ -164,16 +165,22 @@ export default function App() {
                 Intelligence
               </span>
             </div>
-            <a
-              href="#investigations"
-              onClick={(e) => {
-                e.preventDefault();
-                navigateTo("overview");
-              }}
-              className="flex items-center justify-between px-3 py-2 rounded-lg text-sidebar-text hover:text-white hover:bg-sidebar-hover text-[13px] transition-colors"
+            <button
+              type="button"
+              onClick={() => navigateTo("investigations")}
+              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
+                activePage === "investigations"
+                  ? "bg-sidebar-active text-white font-medium"
+                  : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
+              }`}
             >
               <span className="flex items-center gap-2.5">
-                <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                <span
+                  className={`material-symbols-outlined text-[18px] ${
+                    activePage === "investigations" ? "text-mint" : ""
+                  }`}
+                  aria-hidden="true"
+                >
                   troubleshoot
                 </span>
                 <span>AI Investigation</span>
@@ -181,20 +188,18 @@ export default function App() {
               <span className="px-1.5 py-0.5 rounded bg-teal-accent text-mint font-mono text-[11px] tabular-nums">
                 3
               </span>
-            </a>
+            </button>
             <button
               type="button"
               onClick={() => navigateTo("policy-assistant")}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${
-                activePage === "policy-assistant"
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors cursor-pointer ${activePage === "policy-assistant"
                   ? "bg-sidebar-active text-white font-medium"
                   : "text-sidebar-text hover:text-white hover:bg-sidebar-hover"
-              }`}
+                }`}
             >
               <span
-                className={`material-symbols-outlined text-[18px] ${
-                  activePage === "policy-assistant" ? "text-mint" : ""
-                }`}
+                className={`material-symbols-outlined text-[18px] ${activePage === "policy-assistant" ? "text-mint" : ""
+                  }`}
                 aria-hidden="true"
               >
                 menu_book
@@ -237,6 +242,8 @@ export default function App() {
           <ExceptionsPage onOpenMenu={() => setSidebarOpen(true)} />
         ) : activePage === "policy-assistant" ? (
           <PolicyAssistantPage onOpenMenu={() => setSidebarOpen(true)} />
+        ) : activePage === "investigations" ? (
+          <InvestigationsPage onOpenMenu={() => setSidebarOpen(true)} />
         ) : (
           <OverviewPage
             onOpenMenu={() => setSidebarOpen(true)}
