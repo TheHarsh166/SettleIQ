@@ -154,3 +154,43 @@ export async function startExceptionInvestigation(exceptionId) {
     body: JSON.stringify({ exception_id: exceptionId }),
   });
 }
+
+export async function fetchPolicies() {
+  return requestJson("/policies?limit=100");
+}
+
+export async function uploadPolicyPdf(file, documentType = "GENERAL") {
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("document_type", documentType);
+
+  const response = await fetch(`${API_BASE}/policies/upload`, {
+    method: "POST",
+    body: formData,
+  });
+
+  if (!response.ok) {
+    let detail = `Upload failed (${response.status})`;
+    try {
+      const errBody = await response.json();
+      if (errBody?.detail) {
+        detail = typeof errBody.detail === "string" ? errBody.detail : JSON.stringify(errBody.detail);
+      }
+    } catch {
+      // ignore non-JSON error bodies
+    }
+    throw new Error(detail);
+  }
+  return response.json();
+}
+
+export async function deletePolicy(policyId) {
+  return requestJson(`/policies/${policyId}`, { method: "DELETE" });
+}
+
+export async function askPolicyQuestion(question, topK = 5) {
+  return requestJson("/policies/ask", {
+    method: "POST",
+    body: JSON.stringify({ question, top_k: topK }),
+  });
+}
