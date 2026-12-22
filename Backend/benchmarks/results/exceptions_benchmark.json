@@ -1,0 +1,169 @@
+{
+  "benchmark": "exception_detection",
+  "generated_at": "2026-12-20T17:43:38.607653+00:00",
+  "database": "sqlite:///:memory: (isolated)",
+  "dataset_size": 1000,
+  "repetitions": 3,
+  "seed": 42,
+  "severity_boundary_eval": {
+    "total_cases": 16,
+    "passed": 16,
+    "accuracy": 1.0,
+    "cases": [
+      {
+        "result_status": "MISMATCHED",
+        "expected_amount": "9999.99",
+        "actual_amount": "9900.00",
+        "expected_severity": "MEDIUM",
+        "actual_severity": "MEDIUM",
+        "passed": true
+      },
+      {
+        "result_status": "MISMATCHED",
+        "expected_amount": "10000.00",
+        "actual_amount": "9900.00",
+        "expected_severity": "HIGH",
+        "actual_severity": "HIGH",
+        "passed": true
+      },
+      {
+        "result_status": "MISMATCHED",
+        "expected_amount": "49999.99",
+        "actual_amount": "49000.00",
+        "expected_severity": "HIGH",
+        "actual_severity": "HIGH",
+        "passed": true
+      },
+      {
+        "result_status": "MISMATCHED",
+        "expected_amount": "50000.00",
+        "actual_amount": "49000.00",
+        "expected_severity": "CRITICAL",
+        "actual_severity": "CRITICAL",
+        "passed": true
+      },
+      {
+        "result_status": "MISMATCHED",
+        "expected_amount": "50000.01",
+        "actual_amount": "49000.00",
+        "expected_severity": "CRITICAL",
+        "actual_severity": "CRITICAL",
+        "passed": true
+      },
+      {
+        "result_status": "DUPLICATE",
+        "expected_amount": "9999.99",
+        "actual_amount": "9999.99",
+        "expected_severity": "MEDIUM",
+        "actual_severity": "MEDIUM",
+        "passed": true
+      },
+      {
+        "result_status": "DUPLICATE",
+        "expected_amount": "10000.00",
+        "actual_amount": "10000.00",
+        "expected_severity": "HIGH",
+        "actual_severity": "HIGH",
+        "passed": true
+      },
+      {
+        "result_status": "DUPLICATE",
+        "expected_amount": "49999.99",
+        "actual_amount": "49999.99",
+        "expected_severity": "HIGH",
+        "actual_severity": "HIGH",
+        "passed": true
+      },
+      {
+        "result_status": "DUPLICATE",
+        "expected_amount": "50000.00",
+        "actual_amount": "50000.00",
+        "expected_severity": "CRITICAL",
+        "actual_severity": "CRITICAL",
+        "passed": true
+      },
+      {
+        "result_status": "DUPLICATE",
+        "expected_amount": "50000.01",
+        "actual_amount": "50000.01",
+        "expected_severity": "CRITICAL",
+        "actual_severity": "CRITICAL",
+        "passed": true
+      },
+      {
+        "result_status": "MISSING_GATEWAY",
+        "expected_amount": "9999.99",
+        "actual_amount": null,
+        "expected_severity": "MEDIUM",
+        "actual_severity": "MEDIUM",
+        "passed": true
+      },
+      {
+        "result_status": "MISSING_GATEWAY",
+        "expected_amount": "10000.00",
+        "actual_amount": null,
+        "expected_severity": "HIGH",
+        "actual_severity": "HIGH",
+        "passed": true
+      },
+      {
+        "result_status": "MISSING_GATEWAY",
+        "expected_amount": "50000.00",
+        "actual_amount": null,
+        "expected_severity": "HIGH",
+        "actual_severity": "HIGH",
+        "passed": true
+      },
+      {
+        "result_status": "MISSING_SETTLEMENT",
+        "expected_amount": "9999.99",
+        "actual_amount": null,
+        "expected_severity": "LOW",
+        "actual_severity": "LOW",
+        "passed": true
+      },
+      {
+        "result_status": "MISSING_SETTLEMENT",
+        "expected_amount": "10000.00",
+        "actual_amount": null,
+        "expected_severity": "MEDIUM",
+        "actual_severity": "MEDIUM",
+        "passed": true
+      },
+      {
+        "result_status": "MISSING_SETTLEMENT",
+        "expected_amount": "50000.00",
+        "actual_amount": null,
+        "expected_severity": "MEDIUM",
+        "actual_severity": "MEDIUM",
+        "passed": true
+      }
+    ]
+  },
+  "fingerprint_eval": {
+    "stability_passed": true,
+    "distinction_passed": true,
+    "sample_fingerprint_length": 64
+  },
+  "deduplication_and_audit": {
+    "non_matched_results_per_run": 330,
+    "run1_created_exceptions": 330,
+    "run2_created_exceptions": 0,
+    "exceptions_after_run1": 330,
+    "exceptions_after_run2": 330,
+    "deduplication_zero_new_exceptions_on_run2": true,
+    "occurrences_after_run1": 330,
+    "occurrences_after_run2": 660,
+    "occurrences_correctly_linked": true,
+    "history_entries_after_run1": 330,
+    "history_entries_after_run2": 330,
+    "audit_history_complete": true
+  },
+  "performance": {
+    "run1_avg_ms": 446.931,
+    "run1_throughput_exceptions_per_sec": 738.37,
+    "run2_dedup_avg_ms": 172.807,
+    "run2_throughput_exceptions_per_sec": 1909.65
+  },
+  "skipped_tests": []
+}

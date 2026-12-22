@@ -1,0 +1,308 @@
+{
+  "benchmark": "reconciliation_engine",
+  "generated_at": "2026-12-20T17:43:31.944129+00:00",
+  "seed": 42,
+  "repetitions": 5,
+  "results": [
+    {
+      "input_scenario_size": 100,
+      "expected_outcome_count": 103,
+      "actual_outcome_count": 103,
+      "repetitions": 5,
+      "avg_duration_ms": 6.343,
+      "min_duration_ms": 5.942,
+      "max_duration_ms": 7.008,
+      "throughput_outcomes_per_sec": 16237.81,
+      "avg_peak_memory_kb": 179.69,
+      "overall_accuracy": 1.0,
+      "per_category_metrics": {
+        "MATCHED": {
+          "tp": 70,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISMATCHED": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISSING_GATEWAY": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISSING_SETTLEMENT": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "UNKNOWN_GATEWAY": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "UNKNOWN_SETTLEMENT": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "DUPLICATE": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "scenario_counts": {
+        "multi_attempt_retry": 14,
+        "delayed_settlement": 18,
+        "matched": 70,
+        "failed_payment_success_gw": 3,
+        "amount_mismatch": 5,
+        "missing_gateway": 5,
+        "missing_settlement": 6,
+        "unknown_gateway": 4,
+        "unknown_settlement": 4,
+        "duplicate_gateway": 3
+      }
+    },
+    {
+      "input_scenario_size": 1000,
+      "expected_outcome_count": 1030,
+      "actual_outcome_count": 1030,
+      "repetitions": 5,
+      "avg_duration_ms": 59.172,
+      "min_duration_ms": 48.575,
+      "max_duration_ms": 64.264,
+      "throughput_outcomes_per_sec": 17406.97,
+      "avg_peak_memory_kb": 1901.97,
+      "overall_accuracy": 1.0,
+      "per_category_metrics": {
+        "MATCHED": {
+          "tp": 700,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISMATCHED": {
+          "tp": 80,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISSING_GATEWAY": {
+          "tp": 50,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISSING_SETTLEMENT": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "UNKNOWN_GATEWAY": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "UNKNOWN_SETTLEMENT": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "DUPLICATE": {
+          "tp": 60,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "scenario_counts": {
+        "multi_attempt_retry": 140,
+        "delayed_settlement": 175,
+        "matched": 700,
+        "failed_payment_success_gw": 27,
+        "amount_mismatch": 53,
+        "missing_gateway": 50,
+        "missing_settlement": 60,
+        "unknown_gateway": 40,
+        "unknown_settlement": 40,
+        "duplicate_gateway": 30
+      }
+    },
+    {
+      "input_scenario_size": 5000,
+      "expected_outcome_count": 5150,
+      "actual_outcome_count": 5150,
+      "repetitions": 5,
+      "avg_duration_ms": 332.759,
+      "min_duration_ms": 284.284,
+      "max_duration_ms": 392.533,
+      "throughput_outcomes_per_sec": 15476.65,
+      "avg_peak_memory_kb": 9425.68,
+      "overall_accuracy": 1.0,
+      "per_category_metrics": {
+        "MATCHED": {
+          "tp": 3500,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISMATCHED": {
+          "tp": 400,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISSING_GATEWAY": {
+          "tp": 250,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISSING_SETTLEMENT": {
+          "tp": 300,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "UNKNOWN_GATEWAY": {
+          "tp": 200,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "UNKNOWN_SETTLEMENT": {
+          "tp": 200,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "DUPLICATE": {
+          "tp": 300,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "scenario_counts": {
+        "multi_attempt_retry": 700,
+        "delayed_settlement": 875,
+        "matched": 3500,
+        "failed_payment_success_gw": 134,
+        "amount_mismatch": 266,
+        "missing_gateway": 250,
+        "missing_settlement": 300,
+        "unknown_gateway": 200,
+        "unknown_settlement": 200,
+        "duplicate_gateway": 150
+      }
+    },
+    {
+      "input_scenario_size": 10000,
+      "expected_outcome_count": 10300,
+      "actual_outcome_count": 10300,
+      "repetitions": 5,
+      "avg_duration_ms": 710.218,
+      "min_duration_ms": 650.554,
+      "max_duration_ms": 749.842,
+      "throughput_outcomes_per_sec": 14502.59,
+      "avg_peak_memory_kb": 19121.01,
+      "overall_accuracy": 1.0,
+      "per_category_metrics": {
+        "MATCHED": {
+          "tp": 7000,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISMATCHED": {
+          "tp": 800,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISSING_GATEWAY": {
+          "tp": 500,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "MISSING_SETTLEMENT": {
+          "tp": 600,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "UNKNOWN_GATEWAY": {
+          "tp": 400,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "UNKNOWN_SETTLEMENT": {
+          "tp": 400,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "DUPLICATE": {
+          "tp": 600,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      },
+      "scenario_counts": {
+        "multi_attempt_retry": 1400,
+        "delayed_settlement": 1750,
+        "matched": 7000,
+        "failed_payment_success_gw": 267,
+        "amount_mismatch": 533,
+        "missing_gateway": 500,
+        "missing_settlement": 600,
+        "unknown_gateway": 400,
+        "unknown_settlement": 400,
+        "duplicate_gateway": 300
+      }
+    }
+  ]
+}

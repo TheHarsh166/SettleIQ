@@ -19,3 +19,9 @@ dist-ssr/
 .DS_Store
 Thumbs.db
 *.log
+
+# Benchmark large/temporary outputs
+Backend/benchmarks/results/k6_raw.json
+*.db
+*.db-wal
+*.db-shm

@@ -1,0 +1,173 @@
+{
+  "evaluation": "offline_langgraph_agent_evaluation",
+  "generated_at": "2026-12-20T17:56:02.075973+00:00",
+  "mode": "offline_fake_llm",
+  "gemini_api_calls": 0,
+  "database_used": "sqlite:///:memory: (isolated)",
+  "token_usage_note": "Token counts are unavailable/not measured in offline FakeBoundLLM mode.",
+  "overall": {
+    "scenarios_evaluated": 7,
+    "avg_tool_precision": 1.0,
+    "avg_tool_recall": 1.0,
+    "all_reports_valid": true,
+    "all_readonly_invariants_preserved": true,
+    "avg_duration_ms": 38.685
+  },
+  "execution_controls": {
+    "max_tool_calls_enforced": true,
+    "tool_limit_observed_calls": 1,
+    "max_steps_enforced": true,
+    "step_limit_observed_steps": 2
+  },
+  "per_scenario": [
+    {
+      "scenario": "missing_settlement",
+      "exception_type": "MISSING_SETTLEMENT",
+      "expected_tools": [
+        "get_reconciliation_evidence",
+        "get_settlement_records",
+        "search_payment_policies"
+      ],
+      "actual_tools_called": [
+        "get_reconciliation_evidence",
+        "get_settlement_records",
+        "search_payment_policies"
+      ],
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "report_valid": true,
+      "insufficient_evidence_detected": false,
+      "confidence_score": 0.82,
+      "readonly_invariants_preserved": true,
+      "review_status": "PENDING",
+      "duration_ms": 40.153
+    },
+    {
+      "scenario": "amount_mismatch",
+      "exception_type": "MISMATCHED",
+      "expected_tools": [
+        "get_reconciliation_evidence",
+        "get_payment_details",
+        "get_gateway_transactions"
+      ],
+      "actual_tools_called": [
+        "get_reconciliation_evidence",
+        "get_payment_details",
+        "get_gateway_transactions"
+      ],
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "report_valid": true,
+      "insufficient_evidence_detected": false,
+      "confidence_score": 0.85,
+      "readonly_invariants_preserved": true,
+      "review_status": "PENDING",
+      "duration_ms": 51.437
+    },
+    {
+      "scenario": "duplicate_gateway_transaction",
+      "exception_type": "DUPLICATE",
+      "expected_tools": [
+        "get_reconciliation_evidence",
+        "get_gateway_transactions",
+        "search_payment_policies"
+      ],
+      "actual_tools_called": [
+        "get_reconciliation_evidence",
+        "get_gateway_transactions",
+        "search_payment_policies"
+      ],
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "report_valid": true,
+      "insufficient_evidence_detected": false,
+      "confidence_score": 0.88,
+      "readonly_invariants_preserved": true,
+      "review_status": "PENDING",
+      "duration_ms": 32.076
+    },
+    {
+      "scenario": "unknown_settlement",
+      "exception_type": "UNKNOWN_SETTLEMENT",
+      "expected_tools": [
+        "get_reconciliation_evidence",
+        "get_settlement_records"
+      ],
+      "actual_tools_called": [
+        "get_reconciliation_evidence",
+        "get_settlement_records"
+      ],
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "report_valid": true,
+      "insufficient_evidence_detected": false,
+      "confidence_score": 0.76,
+      "readonly_invariants_preserved": true,
+      "review_status": "PENDING",
+      "duration_ms": 38.993
+    },
+    {
+      "scenario": "failed_payment_unexpected_gateway",
+      "exception_type": "MISMATCHED",
+      "expected_tools": [
+        "get_payment_details",
+        "get_gateway_transactions",
+        "get_settlement_records"
+      ],
+      "actual_tools_called": [
+        "get_payment_details",
+        "get_gateway_transactions",
+        "get_settlement_records"
+      ],
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "report_valid": true,
+      "insufficient_evidence_detected": false,
+      "confidence_score": 0.8,
+      "readonly_invariants_preserved": true,
+      "review_status": "PENDING",
+      "duration_ms": 41.404
+    },
+    {
+      "scenario": "insufficient_evidence",
+      "exception_type": "MISSING_GATEWAY",
+      "expected_tools": [
+        "get_reconciliation_evidence"
+      ],
+      "actual_tools_called": [
+        "get_reconciliation_evidence"
+      ],
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "report_valid": true,
+      "insufficient_evidence_detected": true,
+      "confidence_score": 0.25,
+      "readonly_invariants_preserved": true,
+      "review_status": "PENDING",
+      "duration_ms": 32.25
+    },
+    {
+      "scenario": "conflicting_evidence",
+      "exception_type": "MISMATCHED",
+      "expected_tools": [
+        "get_gateway_transactions",
+        "get_settlement_records",
+        "search_payment_policies"
+      ],
+      "actual_tools_called": [
+        "get_gateway_transactions",
+        "get_settlement_records",
+        "search_payment_policies"
+      ],
+      "tool_precision": 1.0,
+      "tool_recall": 1.0,
+      "report_valid": true,
+      "insufficient_evidence_detected": true,
+      "confidence_score": 0.4,
+      "readonly_invariants_preserved": true,
+      "review_status": "PENDING",
+      "duration_ms": 34.481
+    }
+  ],
+  "skipped_tests": []
+}
